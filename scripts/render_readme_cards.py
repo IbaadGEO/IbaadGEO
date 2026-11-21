@@ -716,7 +716,7 @@ def readme(p, key_alt, tile_specs, repos):
             links = [f'<a href="{link(r["url"])}">repo</a>']
             if r["demo_url"]:
                 links.append(f'<a href="{link(r["demo_url"])}">{hesc(r["demo_label"])}</a>')
-            out.append(f'<td valign="top" width="{cw[j]}"><a href="{link(r["url"])}"><img src="cards/{r["card"]}" width="{cw[j]}" '
+            out.append(f'<td valign="top"><a href="{link(r["url"])}"><img src="cards/{r["card"]}" width="{cw[j]}" '
                        f'alt="{hesc(r["alt"])}"></a><br><sub>{DOT.join(links)}</sub></td>')
         out.append("</tr>")
     out += ["</table>", "", "<h3>Experience</h3>", "", "<table>"]

@@ -12,8 +12,8 @@
 
 <table>
 <tr>
-<td valign="top" width="396"><a href="https://github.com/IbaadGEO/trishuli-flood-trace"><img src="cards/repo-trishuli-flood-trace.svg" width="396" alt="trishuli-flood-trace: 3D reconstruction of the 26 August 2026 Nepal-Tibet debris flow down the Trishuli river: observed flood extent, gauge records and timeline. Languages: JavaScript 50%, Python 31%, CSS 14%."></a><br><sub><a href="https://github.com/IbaadGEO/trishuli-flood-trace">repo</a> · <a href="https://trishuli-flood-trace.vercel.app">live demo</a></sub></td>
-<td valign="top" width="395"><a href="https://github.com/IbaadGEO/ecg-arrhythmia-cnn"><img src="cards/repo-ecg-arrhythmia-cnn.svg" width="395" alt="ecg-arrhythmia-cnn: 1D CNN classifying MIT-BIH heartbeats (AAMI N/S/V/F) with a subject-disjoint evaluation, multi-seed results and an interactive beat explorer Languages: Python 100%."></a><br><sub><a href="https://github.com/IbaadGEO/ecg-arrhythmia-cnn">repo</a></sub></td>
+<td valign="top"><a href="https://github.com/IbaadGEO/trishuli-flood-trace"><img src="cards/repo-trishuli-flood-trace.svg" width="396" alt="trishuli-flood-trace: 3D reconstruction of the 26 August 2026 Nepal-Tibet debris flow down the Trishuli river: observed flood extent, gauge records and timeline. Languages: JavaScript 50%, Python 31%, CSS 14%."></a><br><sub><a href="https://github.com/IbaadGEO/trishuli-flood-trace">repo</a> · <a href="https://trishuli-flood-trace.vercel.app">live demo</a></sub></td>
+<td valign="top"><a href="https://github.com/IbaadGEO/ecg-arrhythmia-cnn"><img src="cards/repo-ecg-arrhythmia-cnn.svg" width="395" alt="ecg-arrhythmia-cnn: 1D CNN classifying MIT-BIH heartbeats (AAMI N/S/V/F) with a subject-disjoint evaluation, multi-seed results and an interactive beat explorer Languages: Python 100%."></a><br><sub><a href="https://github.com/IbaadGEO/ecg-arrhythmia-cnn">repo</a></sub></td>
 </tr>
 </table>
 
