@@ -244,9 +244,10 @@ def hero(p):
 
     paths, labels, placed = [], [], []
     for k, lev in enumerate(levels):
-        index = round(lev / interval) % 5 == 0
+        coast = lev <= 0                 # DEM sea is clamped to 0: draw the shoreline, not a "0" contour
+        index = round(lev / interval) % 5 == 0 and not coast
         segs = []
-        for c in find_contours(z, lev):
+        for c in find_contours(z, 0.5 if coast else lev):
             pts = approximate_polygon(np.c_[c[:, 1] * sx, c[:, 0] * sy], tolerance=0.6)
             if len(pts) < 3:
                 continue
@@ -266,8 +267,8 @@ def hero(p):
                         placed.append((x, y))
                         labels.append((x, y, ang, int(lev), k))
                         break
-        w_, op = ("1.15", ".9") if index else (".6", ".6")
-        paths.append(f'<g stroke-width="{w_}" opacity="{op}"' +
+        w_, op = ("1.15", ".9") if index else ("1", "1") if coast else (".6", ".6")
+        paths.append(f'<g stroke-width="{w_}" opacity="{op}"' + (' class="cs"' if coast else "") +
                      ("" if STATIC else f' style="--d:{T_HERO + k * .04:.2f}s"') + f">{''.join(segs)}</g>")
     lab = "".join(
         f'<text x="{n(x)}" y="{n(y)}" transform="rotate({n(a)} {n(x)} {n(y)})" dy="3"{cls("fd")}'
@@ -302,7 +303,7 @@ def hero(p):
              f'<path d="M{px + 30} {n(ty0 + 14)}h44" stroke="{RED}" stroke-width="1.6"/>'
              + "".join(f'<text x="{px + 29}" y="{n(ty0 + 40 + 22 * i)}" class="f" font-size="15.5" fill="{INK}">{esc(t)}</text>'
                        for i, t in enumerate(tag_lines)) + "</g>")
-    css = (f".c path{{fill:none;stroke:{BROWN};stroke-linejoin:round}}"
+    css = (f".c path{{fill:none;stroke:{BROWN};stroke-linejoin:round}}.c .cs path{{stroke:{TEAL}}}"
            f"#lb text{{font-family:'JetBrains Mono',monospace;font-size:8.5px;fill:#5A4532;paint-order:stroke;"
            f"stroke:{PAPER};stroke-width:3px;stroke-linejoin:round}}"
            + ("" if STATIC else ".c g path{animation:draw 1.6s ease-out both;animation-delay:var(--d)}"))
@@ -562,7 +563,7 @@ def featured(p):
     for r in p["featured_repos"]:
         name = clean(r.get("name"))
         if name:
-            out.append({"name": name, "demo_url": clean(r.get("demo_url")),
+            out.append({"name": name, "demo_url": clean(r.get("demo_url")), "description": clean(r.get("description")),
                         "demo_label": clean(r.get("demo_label")) or "live demo"})
     return out
 
@@ -590,7 +591,7 @@ def repo_cards(p):
                       f'<pattern id="hp" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8l8-8" stroke="{BROWN}" stroke-width=".5" opacity=".4"/></pattern>'
                       f'<rect x="1" y="1" width="{CW - 2}" height="{TH}" fill="url(#hp)" clip-path="url(#tc)"/>')
                    + f'<path d="M1 {TH + 1}H{CW - 1}" stroke="{HAIR}"/>')
-        desc = clean(s.get("description")) or "No description yet."
+        desc = r["description"] or clean(s.get("description")) or "No description yet."   # profile wording wins
         lines = wrap(desc, "fraunces", 13.5, CW - 40, 2)
         stars = s.get("stars", 0)
         star_txt = str(stars)
@@ -719,16 +720,19 @@ def readme(p, key_alt, tile_specs, repos):
             out.append(f'<td valign="top"><a href="{link(r["url"])}"><img src="cards/{r["card"]}" width="{cw[j]}" '
                        f'alt="{hesc(r["alt"])}"></a><br><sub>{DOT.join(links)}</sub></td>')
         out.append("</tr>")
-    out += ["</table>", "", "<h3>Experience</h3>", "", "<table>"]
-    for e in p["experience"]:
-        role = clean(e.get("role"))
-        if not role:
+    out.append("</table>")
+    for title, key in (("Experience", "experience"), ("University projects", "projects")):
+        rows = [e for e in p.get(key, []) if clean(e.get("role"))]
+        if not rows:
             continue
-        where = ", ".join(x for x in (clean(e.get("organisation")), clean(e.get("place"))) if x)
-        sub = DOT.join(x for x in (where, clean(e.get("dates"))) if x)
-        out.append(f'<tr><td width="36%" valign="top"><b>{hesc(role)}</b><br><sub>{hesc(sub)}</sub></td>'
-                   f'<td valign="top">{hesc(clean(e.get("description")) or "")}</td></tr>')
-    out += ["</table>", "", "<details><summary><b>How I got here</b></summary>", "<br>", "", "<table>"]
+        out += ["", f"<h3>{title}</h3>", "", "<table>"]
+        for e in rows:
+            where = ", ".join(x for x in (clean(e.get("organisation")), clean(e.get("place"))) if x)
+            sub = DOT.join(x for x in (where, clean(e.get("dates"))) if x)
+            out.append(f'<tr><td width="36%" valign="top"><b>{hesc(clean(e["role"]))}</b><br><sub>{hesc(sub)}</sub></td>'
+                       f'<td valign="top">{hesc(clean(e.get("description")) or "")}</td></tr>')
+        out.append("</table>")
+    out += ["", "<details><summary><b>How I got here</b></summary>", "<br>", "", "<table>"]
     for t in p["timeline"]:
         if clean(t.get("event")):
             out.append(f'<tr><td valign="top" width="80"><b>{hesc(clean(t.get("year")) or "")}</b></td><td valign="top">{hesc(clean(t["event"]))}</td></tr>')

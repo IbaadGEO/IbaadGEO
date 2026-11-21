@@ -3,45 +3,138 @@
   "name": "Ibaad",
   "tagline": "Geology undergraduate at Leicester. Seismic hazard, GIS, field mapping.",
   "map_key": [
-    {"key": "Now", "value": "BSc Geology, University of Leicester"},
-    {"key": "Prev", "value": "NERC Research Experience Placement, Cambridge Earth Sciences"},
-    {"key": "Stack", "value": "Python, QGIS, Bash/SAC, TODO: add your other tools here"},
-    {"key": "Focus", "value": "Seismic hazard, GIS, field mapping"},
-    {"key": "Highlights", "value": "TODO: one or two short highlights"}
+    {
+      "key": "Now",
+      "value": "BSc Geology (Hons), University of Leicester, 2024-2028"
+    },
+    {
+      "key": "Prev",
+      "value": "NERC Research Experience Placement, Cambridge Earth Sciences, 2026"
+    },
+    {
+      "key": "Stack",
+      "value": "Python, pandas, NumPy, scikit-learn, ArcGIS Pro, QGIS, Bash/SAC, Git"
+    },
+    {
+      "key": "Focus",
+      "value": "Seismic hazard, GIS and remote sensing, field mapping"
+    },
+    {
+      "key": "Training",
+      "value": "ECMWF Machine Learning for Earth Systems; Esri ArcGIS Imagery; UC Davis GIS"
+    }
   ],
   "contact": {
-    "linkedin_url": "TODO: LinkedIn profile URL",
-    "email": "TODO: email address",
+    "linkedin_url": "https://www.linkedin.com/in/ibaadsidik",
+    "email": "ibaad.sidik1@gmail.com",
     "cv_or_portfolio_url": "TODO (optional): CV or portfolio URL"
   },
   "tiles": [
-    {"id": "research", "label": "RESEARCH", "colour": "red", "link": "TODO: NERC repo URL",
-     "figure": "8 weeks", "caption": "NERC REP, Cambridge"},
-    {"id": "map", "label": "MAP", "colour": "teal", "link": "TODO: GIS repo or portfolio URL",
-     "figure": "TODO: number of GIS projects", "caption": "GIS projects"},
-    {"id": "field", "label": "FIELD", "colour": "ochre", "link": "TODO: field mapping URL",
-     "figure": "TODO: number or leave blank", "caption": "TODO: caption such as field mapping days"}
+    {
+      "id": "research",
+      "label": "RESEARCH",
+      "colour": "red",
+      "link": "TODO: NERC repo URL",
+      "figure": "8 weeks",
+      "caption": "NERC REP, Cambridge"
+    },
+    {
+      "id": "map",
+      "label": "MAP",
+      "colour": "teal",
+      "link": "https://github.com/IbaadGEO/trishuli-flood-trace",
+      "figure": "3",
+      "caption": "GIS projects"
+    },
+    {
+      "id": "field",
+      "label": "FIELD",
+      "colour": "ochre",
+      "link": "TODO: field mapping URL",
+      "figure": "17",
+      "caption": "field mapping days"
+    }
   ],
   "featured_repos": [
-    {"name": "TODO: NERC placement repo name", "demo_url": "TODO: dashboard URL", "demo_label": "dashboard"},
-    {"name": "trishuli-flood-trace", "demo_url": "https://trishuli-flood-trace.vercel.app", "demo_label": "live demo"},
-    {"name": "ecg-arrhythmia-cnn", "demo_url": ""},
-    {"name": "TODO: fourth repo name", "demo_url": ""}
+    {
+      "name": "TODO: NERC placement repo name",
+      "demo_url": "TODO: dashboard URL",
+      "demo_label": "dashboard"
+    },
+    {
+      "name": "trishuli-flood-trace",
+      "demo_url": "https://trishuli-flood-trace.vercel.app",
+      "demo_label": "live demo",
+      "description": "Interactive 3D geospatial reconstruction of the 26 August 2026 rock-ice avalanche, debris flow and flooding in Nepal."
+    },
+    {
+      "name": "ecg-arrhythmia-cnn",
+      "demo_url": "",
+      "description": "A 1D convolutional neural network in PyTorch that classifies MIT-BIH heartbeats into the AAMI N, S, V and F groups."
+    },
+    {
+      "name": "TODO: fourth repo name",
+      "demo_url": ""
+    }
   ],
   "experience": [
-    {"role": "NERC Research Experience Placement",
-     "organisation": "University of Cambridge, Department of Earth Sciences",
-     "place": "Cambridge",
-     "dates": "TODO: year",
-     "description": "Earthquake depth uncertainty in probabilistic seismic hazard models for the North Anatolian Fault Zone. Python, Bash/SAC waveform processing and an interactive dashboard."},
-    {"role": "TODO: other roles (copy this row)", "organisation": "", "place": "", "dates": "", "description": ""}
+    {
+      "role": "NERC Research Experience Placement",
+      "organisation": "University of Cambridge, Department of Earth Sciences",
+      "place": "Cambridge",
+      "dates": "Jul-Sep 2026",
+      "description": "8-week placement on how earthquake-depth uncertainty affects seismic hazard modelling in Turkey. Cross-matched three global catalogues (gWFM, ISC-EHB, gCMT), modelled depth effects on PGA across 311 sites, and processed waveforms with Bash and SAC alongside WKBJ synthetic seismograms."
+    },
+    {
+      "role": "Geological field courses",
+      "organisation": "University of Leicester",
+      "place": "Isle of Arran and Almería",
+      "dates": "Jul and Sep 2025",
+      "description": "17 days of residential mapping: stratigraphic logs, structural measurements, geological maps and cross-sections."
+    }
+  ],
+  "projects": [
+    {
+      "role": "Igneous Petrology, Geochemistry & Tectonic Reconstruction",
+      "organisation": "University of Leicester",
+      "place": "",
+      "dates": "Jul 2026",
+      "description": "Constructed a petrogenetic and tectonic model of the fictitious island of Eryndor by integrating igneous geochemistry, geophysics, petrography, phase equilibria and metamorphic geology. Coursework awarded 77/100 (First Class)."
+    },
+    {
+      "role": "pXRF Geochemical Characterisation of the Brent Group, North Sea",
+      "organisation": "University of Leicester",
+      "place": "",
+      "dates": "Apr 2026",
+      "description": "Processed and interpreted a 4,579-row portable XRF dataset from a 110.6 m Brent Group core, classifying lithologies and identifying diagenetic mineral phases through element cross-plots. Coursework awarded 77/100 (First Class)."
+    }
   ],
   "timeline": [
-    {"year": "TODO: year", "event": "BFI Film Academy"},
-    {"year": "TODO: year", "event": "Started BSc Geology, University of Leicester"},
-    {"year": "TODO: year", "event": "NERC placement, Cambridge"}
+    {
+      "year": "2024",
+      "event": "Started BSc Geology, University of Leicester"
+    },
+    {
+      "year": "2025",
+      "event": "First field courses: Isle of Arran, then Almería and the Sorbas Basin"
+    },
+    {
+      "year": "2026",
+      "event": "NERC Research Experience Placement, Cambridge"
+    },
+    {
+      "year": "2026",
+      "event": "ECMWF Machine Learning for Earth Systems and Esri ArcGIS Imagery courses"
+    },
+    {
+      "year": "2026",
+      "event": "GCI Global data science programme, Matsuo Lab, University of Tokyo (ongoing)"
+    }
   ],
-  "dem_place": "TODO: place for the hero terrain such as Elterwater, Lake District",
-  "dem_center": "TODO: [lat, lon] of dem_place such as [54.43, -3.03]; leave as TODO for synthetic terrain",
+  "dem_place": "Isle of Arran",
+  "dem_center": [
+    55.62,
+    -5.2
+  ],
   "SHOW_ACTIVITY": false
 }
