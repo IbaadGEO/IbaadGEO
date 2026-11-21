@@ -1,0 +1,33 @@
+{
+  "trishuli-flood-trace": {
+    "html_url": "https://github.com/IbaadGEO/trishuli-flood-trace",
+    "description": "3D reconstruction of the 26 August 2026 Nepal\u2013Tibet debris flow down the Trishuli river: observed flood extent, gauge records and timeline.",
+    "topics": [],
+    "languages": {
+      "JavaScript": 62645,
+      "Python": 39610,
+      "CSS": 17693,
+      "HTML": 6319
+    },
+    "stars": 0,
+    "pushed_at": "2026-11-10T20:28:10Z"
+  },
+  "ecg-arrhythmia-cnn": {
+    "html_url": "https://github.com/IbaadGEO/ecg-arrhythmia-cnn",
+    "description": "1D CNN classifying MIT-BIH heartbeats (AAMI N/S/V/F) with a subject-disjoint evaluation, multi-seed results and an interactive beat explorer",
+    "topics": [
+      "arrhythmia",
+      "deep-learning",
+      "ecg",
+      "mit-bih",
+      "physionet",
+      "pytorch",
+      "streamlit"
+    ],
+    "languages": {
+      "Python": 73452
+    },
+    "stars": 0,
+    "pushed_at": "2026-11-09T17:47:30Z"
+  }
+}

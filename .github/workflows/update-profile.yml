@@ -1,0 +1,45 @@
+name: Update profile
+
+on:
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency: update-profile
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: scripts/requirements*.txt
+
+      - name: Install dependencies
+        run: |
+          pip install -r scripts/requirements.txt
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            pip install -r scripts/requirements-build.txt
+          fi
+
+      - name: Fetch data
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/fetch_data.py
+
+      - name: Render cards
+        run: python scripts/render_readme_cards.py ${{ github.event_name == 'schedule' && '--daily' || '' }}
+
+      - uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "chore: refresh profile cards [skip ci]"
+          file_pattern: "data/*.json cards/*.svg README.md"
