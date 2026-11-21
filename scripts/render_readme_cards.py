@@ -10,6 +10,7 @@ import base64, csv, io, json, math, os, random, re, sys
 from datetime import date, datetime
 from html import escape as hesc
 from pathlib import Path
+from xml.etree import ElementTree as ET
 from xml.sax.saxutils import escape as esc
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -154,6 +155,7 @@ def paper(w, h, rx=6):
 
 
 def write(name, text):
+    ET.fromstring(text)   # browsers refuse to draw malformed SVG in <img>; fail the build instead
     CARDS.mkdir(exist_ok=True)
     (CARDS / name).write_text(text, encoding="utf-8")
 
@@ -339,7 +341,7 @@ def footer(p):
     msg = "Thanks for stopping by. Always happy to talk faults, maps and fieldwork."
     body = (paper(W, H) + f'<g fill="none" stroke="{BROWN}" stroke-width=".6" opacity=".35">{"".join(lines)}</g>'
             f'<rect x="{n(W / 2 - tw(msg, "fraunces", 17) / 2 - 18)}" y="33" width="{n(tw(msg, "fraunces", 17) + 36)}" height="30" fill="{PAPER}"/>'
-            f'<text x="{W / 2}" y="54" class="f" font-size="17" fill="{INK}" text-anchor="middle"{cls("fd")}{d(T_REPOS + 1.4)}>{msg}</text>')
+            f'<g{cls("fd")}{d(T_REPOS + 1.4)}><text x="{W / 2}" y="54" class="f" font-size="17" fill="{INK}" text-anchor="middle">{msg}</text></g>')
     write("footer.svg", svg(W, H, body, msg))
 
 
@@ -662,7 +664,7 @@ def activity_cards():
                     f'<text x="{x + bw / 2}" y="{base + 15}" class="m" font-size="9" text-anchor="middle" fill="{MUTED}">'
                     f'{datetime.strptime(m, "%Y-%m").strftime("%b").upper()}</text>')
         if i == best:
-            bars.append(f'<text x="{x + bw / 2}" y="{n(base - h - 6)}" class="m" font-size="11" text-anchor="middle" fill="{RED}"{cls("fd")}{d(4.8)}>{v}</text>')
+            bars.append(f'<g{cls("fd")}{d(4.8)}><text x="{x + bw / 2}" y="{n(base - h - 6)}" class="m" font-size="11" text-anchor="middle" fill="{RED}">{v}</text></g>')
     active = sum(1 for dd in days if dd["count"] > 0)
     bd = c["best_day"]
     stats = [("CURRENT STREAK", f"{c['current_streak']} day{'' if c['current_streak'] == 1 else 's'}"), ("ACTIVE DAYS", str(active)),
