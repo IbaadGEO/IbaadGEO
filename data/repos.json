@@ -1,4 +1,29 @@
 {
+  "geohand": {
+    "html_url": "https://github.com/IbaadGEO/geohand",
+    "description": "",
+    "topics": [],
+    "languages": {
+      "JavaScript": 341846,
+      "CSS": 29584,
+      "HTML": 9031,
+      "Python": 2511
+    },
+    "stars": 0,
+    "pushed_at": "2026-11-23T17:43:27Z"
+  },
+  "HoloHand-Gesture-Agent-3D": {
+    "html_url": "https://github.com/IbaadGEO/HoloHand-Gesture-Agent-3D",
+    "description": "Hand-controlled exploded 3D views in the browser, tested and extended with an Earth's Interior model. Fork of tubakhxn/HoloHand.",
+    "topics": [],
+    "languages": {
+      "JavaScript": 122763,
+      "CSS": 8752,
+      "HTML": 3883
+    },
+    "stars": 0,
+    "pushed_at": "2026-11-22T11:28:16Z"
+  },
   "trishuli-flood-trace": {
     "html_url": "https://github.com/IbaadGEO/trishuli-flood-trace",
     "description": "3D reconstruction of the 26 August 2026 Nepal\u2013Tibet debris flow down the Trishuli river: observed flood extent, gauge records and timeline.",

@@ -17,6 +17,10 @@
 
 <table>
 <tr>
+<td valign="top"><a href="https://github.com/IbaadGEO/geohand"><img src="cards/repo-geohand.svg" width="396" alt="geohand: Hand-gesture 3D model of Earth&#x27;s interior with three learning levels, a seismic-wave mission and cited sources. Languages: JavaScript 89%, CSS 8%, HTML 2%."></a><br><sub><a href="https://github.com/IbaadGEO/geohand">repo</a> · <a href="https://geohand-theta.vercel.app">live demo</a></sub></td>
+<td valign="top"><a href="https://github.com/IbaadGEO/HoloHand-Gesture-Agent-3D"><img src="cards/repo-HoloHand-Gesture-Agent-3D.svg" width="395" alt="HoloHand-Gesture-Agent-3D: Fork of Tuba Khan&#x27;s HoloHand: gestures measured, fixed and tested, then extended with an Earth&#x27;s-interior model. Languages: JavaScript 91%, CSS 6%, HTML 3%."></a><br><sub><a href="https://github.com/IbaadGEO/HoloHand-Gesture-Agent-3D">repo</a> · <a href="https://holohand-earth.vercel.app">live demo</a></sub></td>
+</tr>
+<tr>
 <td valign="top"><a href="https://github.com/IbaadGEO/trishuli-flood-trace"><img src="cards/repo-trishuli-flood-trace.svg" width="396" alt="trishuli-flood-trace: Interactive 3D geospatial reconstruction of the 26 August 2026 rock-ice avalanche, debris flow and flooding in Nepal. Languages: JavaScript 50%, Python 31%, CSS 14%."></a><br><sub><a href="https://github.com/IbaadGEO/trishuli-flood-trace">repo</a> · <a href="https://trishuli-flood-trace.vercel.app">live demo</a></sub></td>
 <td valign="top"><a href="https://github.com/IbaadGEO/ecg-arrhythmia-cnn"><img src="cards/repo-ecg-arrhythmia-cnn.svg" width="395" alt="ecg-arrhythmia-cnn: A 1D convolutional neural network in PyTorch that classifies MIT-BIH heartbeats into the AAMI N, S, V and F groups. Languages: Python 100%."></a><br><sub><a href="https://github.com/IbaadGEO/ecg-arrhythmia-cnn">repo</a></sub></td>
 </tr>

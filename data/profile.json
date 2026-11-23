@@ -62,6 +62,18 @@
       "demo_label": "dashboard"
     },
     {
+      "name": "geohand",
+      "demo_url": "https://geohand-theta.vercel.app",
+      "demo_label": "live demo",
+      "description": "Hand-gesture 3D model of Earth's interior with three learning levels, a seismic-wave mission and cited sources."
+    },
+    {
+      "name": "HoloHand-Gesture-Agent-3D",
+      "demo_url": "https://holohand-earth.vercel.app",
+      "demo_label": "live demo",
+      "description": "Fork of Tuba Khan's HoloHand: gestures measured, fixed and tested, then extended with an Earth's-interior model."
+    },
+    {
       "name": "trishuli-flood-trace",
       "demo_url": "https://trishuli-flood-trace.vercel.app",
       "demo_label": "live demo",
@@ -71,10 +83,6 @@
       "name": "ecg-arrhythmia-cnn",
       "demo_url": "",
       "description": "A 1D convolutional neural network in PyTorch that classifies MIT-BIH heartbeats into the AAMI N, S, V and F groups."
-    },
-    {
-      "name": "TODO: fourth repo name",
-      "demo_url": ""
     }
   ],
   "experience": [
