@@ -4,13 +4,13 @@
     "description": "Hand-gesture 3D model of Earth's interior with three learning levels, a seismic-wave mission and cited sources.",
     "topics": [],
     "languages": {
-      "JavaScript": 341846,
+      "JavaScript": 341938,
       "CSS": 29584,
-      "HTML": 9031,
+      "HTML": 10021,
       "Python": 2511
     },
-    "stars": 0,
-    "pushed_at": "2026-11-23T17:43:27Z"
+    "stars": 1,
+    "pushed_at": "2026-11-24T04:51:08Z"
   },
   "HoloHand-Gesture-Agent-3D": {
     "html_url": "https://github.com/IbaadGEO/HoloHand-Gesture-Agent-3D",
@@ -19,10 +19,10 @@
     "languages": {
       "JavaScript": 122763,
       "CSS": 8752,
-      "HTML": 3883
+      "HTML": 4888
     },
     "stars": 0,
-    "pushed_at": "2026-11-22T11:28:16Z"
+    "pushed_at": "2026-11-24T04:51:11Z"
   },
   "trishuli-flood-trace": {
     "html_url": "https://github.com/IbaadGEO/trishuli-flood-trace",
@@ -34,8 +34,8 @@
       "CSS": 17693,
       "HTML": 6319
     },
-    "stars": 0,
-    "pushed_at": "2026-11-10T20:28:10Z"
+    "stars": 1,
+    "pushed_at": "2026-11-23T17:58:30Z"
   },
   "ecg-arrhythmia-cnn": {
     "html_url": "https://github.com/IbaadGEO/ecg-arrhythmia-cnn",
@@ -52,7 +52,7 @@
     "languages": {
       "Python": 73452
     },
-    "stars": 0,
-    "pushed_at": "2026-11-09T17:47:30Z"
+    "stars": 1,
+    "pushed_at": "2026-11-23T17:58:32Z"
   }
 }
