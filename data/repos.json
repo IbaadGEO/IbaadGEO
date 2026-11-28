@@ -4,13 +4,13 @@
     "description": "Hand-gesture 3D model of Earth's interior with three learning levels, a seismic-wave mission and cited sources.",
     "topics": [],
     "languages": {
-      "JavaScript": 341938,
-      "CSS": 29584,
-      "HTML": 10021,
+      "JavaScript": 342862,
+      "CSS": 34950,
+      "HTML": 11108,
       "Python": 2511
     },
     "stars": 1,
-    "pushed_at": "2026-11-24T04:51:08Z"
+    "pushed_at": "2026-11-28T12:46:19Z"
   },
   "HoloHand-Gesture-Agent-3D": {
     "html_url": "https://github.com/IbaadGEO/HoloHand-Gesture-Agent-3D",
@@ -50,9 +50,10 @@
       "streamlit"
     ],
     "languages": {
-      "Python": 73452
+      "Python": 101756,
+      "JavaScript": 23271
     },
     "stars": 1,
-    "pushed_at": "2026-11-23T17:58:32Z"
+    "pushed_at": "2026-11-28T12:47:59Z"
   }
 }
