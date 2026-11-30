@@ -4,13 +4,13 @@
     "description": "Hand-gesture 3D model of Earth's interior with three learning levels, a seismic-wave mission and cited sources.",
     "topics": [],
     "languages": {
-      "JavaScript": 342862,
-      "CSS": 34950,
-      "HTML": 11108,
+      "JavaScript": 408957,
+      "CSS": 37650,
+      "HTML": 12358,
       "Python": 2511
     },
     "stars": 1,
-    "pushed_at": "2026-11-28T12:46:19Z"
+    "pushed_at": "2026-11-30T13:42:05Z"
   },
   "HoloHand-Gesture-Agent-3D": {
     "html_url": "https://github.com/IbaadGEO/HoloHand-Gesture-Agent-3D",
@@ -35,7 +35,7 @@
       "HTML": 6319
     },
     "stars": 1,
-    "pushed_at": "2026-11-23T17:58:30Z"
+    "pushed_at": "2026-11-30T01:12:35Z"
   },
   "ecg-arrhythmia-cnn": {
     "html_url": "https://github.com/IbaadGEO/ecg-arrhythmia-cnn",
@@ -50,10 +50,10 @@
       "streamlit"
     ],
     "languages": {
-      "Python": 101756,
+      "Python": 106269,
       "JavaScript": 23271
     },
     "stars": 1,
-    "pushed_at": "2026-11-28T12:47:59Z"
+    "pushed_at": "2026-11-29T17:35:14Z"
   }
 }
