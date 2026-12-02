@@ -1,16 +1,16 @@
 {
   "geohand": {
     "html_url": "https://github.com/IbaadGEO/geohand",
-    "description": "Hand-gesture 3D model of Earth's interior with three learning levels, a seismic-wave mission and cited sources.",
+    "description": "Explore Earth's interior in 3D with hand gestures. Four learning levels, guided lessons, earthquake wave paths, cited sources and written answers to your questions.",
     "topics": [],
     "languages": {
-      "JavaScript": 408957,
-      "CSS": 37650,
-      "HTML": 12358,
+      "JavaScript": 446859,
+      "CSS": 41237,
+      "HTML": 12891,
       "Python": 2511
     },
     "stars": 1,
-    "pushed_at": "2026-11-30T13:42:05Z"
+    "pushed_at": "2026-11-30T22:44:56Z"
   },
   "HoloHand-Gesture-Agent-3D": {
     "html_url": "https://github.com/IbaadGEO/HoloHand-Gesture-Agent-3D",
