@@ -4,13 +4,13 @@
     "description": "Explore Earth's interior in 3D with hand gestures. Four learning levels, guided lessons, earthquake wave paths, cited sources and written answers to your questions.",
     "topics": [],
     "languages": {
-      "JavaScript": 554713,
-      "CSS": 52423,
-      "HTML": 13940,
+      "JavaScript": 562543,
+      "CSS": 52600,
+      "HTML": 13445,
       "Python": 2511
     },
     "stars": 1,
-    "pushed_at": "2026-12-03T13:21:29Z"
+    "pushed_at": "2026-12-05T10:50:01Z"
   },
   "HoloHand-Gesture-Agent-3D": {
     "html_url": "https://github.com/IbaadGEO/HoloHand-Gesture-Agent-3D",
