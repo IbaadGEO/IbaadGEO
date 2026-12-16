@@ -1,0 +1,67 @@
+{
+  "username": "IbaadGEO",
+  "name": "IBAAD",
+  "role": "Geology undergraduate working on seismic hazard, GIS and 3D teaching tools",
+  "location": "Leicester, UK",
+  "photo": { "file": "avatar.jpg", "crop": { "left": 0.22, "top": 0.06, "size": 0.62 } },
+  "about": [
+    { "message": "GCI Global data science programme, Matsuo Lab, University of Tokyo", "date": "now" },
+    { "message": "ECMWF Machine Learning for Earth Systems and Esri ArcGIS Imagery", "date": "2026" },
+    { "message": "NERC research placement on earthquake-depth uncertainty, Cambridge", "date": "Sep 2026" },
+    { "message": "Started BSc Geology at the University of Leicester", "date": "2024" }
+  ],
+  "stack": [
+    { "name": "Python", "icon": "python" },
+    { "name": "pandas", "icon": "pandas" },
+    { "name": "NumPy", "icon": "numpy" },
+    { "name": "scikit-learn", "icon": "scikitlearn" },
+    { "name": "PyTorch", "icon": "pytorch" },
+    { "name": "Jupyter", "icon": "jupyter" },
+    { "name": "Colab", "icon": "googlecolab" },
+    { "name": "ArcGIS Pro", "icon": "arcgis" },
+    { "name": "QGIS", "icon": "qgis" },
+    { "name": "Bash", "icon": "gnubash" },
+    { "name": "SAC", "icon": null },
+    { "name": "Git", "icon": "git" },
+    { "name": "JavaScript", "icon": "javascript" },
+    { "name": "Three.js", "icon": "threedotjs" },
+    { "name": "MediaPipe", "icon": "mediapipe" },
+    { "name": "Vercel", "icon": "vercel" }
+  ],
+  "projects": [
+    {
+      "name": "geohand",
+      "url": "https://github.com/IbaadGEO/geohand",
+      "description": "Explore Earth's interior in 3D with hand gestures: learning levels, earthquake wave paths and cited sources.",
+      "language": "JavaScript",
+      "tags": ["three.js", "gestures", "education"]
+    },
+    {
+      "name": "trishuli-flood-trace",
+      "url": "https://github.com/IbaadGEO/trishuli-flood-trace",
+      "description": "3D reconstruction of the August 2026 debris flow down the Trishuli river in Nepal.",
+      "language": "JavaScript",
+      "tags": ["GIS", "floods", "3D"]
+    },
+    {
+      "name": "ecg-arrhythmia-cnn",
+      "url": "https://github.com/IbaadGEO/ecg-arrhythmia-cnn",
+      "description": "1D CNN that sorts MIT-BIH heartbeats into the AAMI N, S, V and F classes.",
+      "language": "Python",
+      "tags": ["PyTorch", "deep learning"]
+    },
+    {
+      "name": "HoloHand-Gesture-Agent-3D",
+      "url": "https://github.com/IbaadGEO/HoloHand-Gesture-Agent-3D",
+      "description": "Fork of HoloHand: gestures measured, fixed and tested, then extended with an Earth's interior model.",
+      "language": "JavaScript",
+      "tags": ["fork", "gestures", "3D"]
+    }
+  ],
+  "links": [
+    { "label": "GitHub", "url": "https://github.com/IbaadGEO", "icon": "github" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/ibaadsidik", "icon": null },
+    { "label": "Email", "url": "mailto:ibaad.sidik1@gmail.com", "icon": "gmail" },
+    { "label": "GeoHand", "url": "https://geohand-theta.vercel.app", "icon": "vercel" }
+  ]
+}

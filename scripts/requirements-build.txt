@@ -1,4 +1,0 @@
-numpy==2.2.6
-scikit-image==0.25.2
-fonttools==4.60.2
-brotli==1.1.0
