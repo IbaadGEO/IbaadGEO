@@ -32,7 +32,7 @@
     {
       "name": "geohand",
       "url": "https://github.com/IbaadGEO/geohand",
-      "description": "Explore Earth's interior in 3D with hand gestures: learning levels, earthquake wave paths and cited sources.",
+      "description": "3D model of Earth's interior with hand-gesture control, seismic wave paths and cited sources.",
       "language": "JavaScript"
     },
     {
@@ -44,37 +44,37 @@
     {
       "name": "wildfire-tracker",
       "url": "https://github.com/IbaadGEO/wildfire-tracker",
-      "description": "Finds new wildfires in NASA satellite data and ranks the ones most likely to grow large.",
+      "description": "Wildfire growth forecasts from NASA satellite detections, trained on 2023 and tested on 2024.",
       "language": "Python"
     },
     {
       "name": "wind-forecast",
       "url": "https://github.com/IbaadGEO/wind-forecast",
-      "description": "Ten days of GraphCast wind on a globe you can turn, checked against the real weather.",
+      "description": "GraphCast 10-day wind forecasts for 2022, verified against ERA5, HRES and 1,159 weather stations.",
       "language": "Python"
     },
     {
       "name": "earthquake-risk",
       "url": "https://github.com/IbaadGEO/earthquake-risk",
-      "description": "Yearly chance of a magnitude 5.5+ earthquake across the globe, tested on later years.",
+      "description": "Global yearly forecast of magnitude 5.5+ earthquakes, tested on eight later years.",
       "language": "Python"
     },
     {
       "name": "ecg-arrhythmia-cnn",
       "url": "https://github.com/IbaadGEO/ecg-arrhythmia-cnn",
-      "description": "1D CNN that sorts MIT-BIH heartbeats into the AAMI N, S, V and F classes.",
+      "description": "1D CNN classifying MIT-BIH heartbeats into four AAMI classes, with patient-separated testing.",
       "language": "Python"
     },
     {
       "name": "brain-tumour-mri",
       "url": "https://github.com/IbaadGEO/brain-tumour-mri",
-      "description": "3D U-Net that outlines glioma regions on brain MRI, tested on unseen (test) patients.",
+      "description": "3D U-Net segmentation of glioma on MRI, tested on 72 unseen patients.",
       "language": "Python"
     },
     {
       "name": "brain-bleed-ct",
       "url": "https://github.com/IbaadGEO/brain-bleed-ct",
-      "description": "ResNet-50 that detects brain bleeds and five bleed types on head CT slices (RSNA).",
+      "description": "ResNet-50 detection of intracranial haemorrhage on CT, tested at a second hospital.",
       "language": "Python"
     }
   ],
