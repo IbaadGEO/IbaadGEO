@@ -1,7 +1,6 @@
 // Draws every profile card (light and dark) into profile/cards/ and writes README.md.
 import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
-import { createHash } from 'node:crypto';
 import sharp from 'sharp';
 import { fileURLToPath } from 'node:url';
 import * as icons from 'simple-icons';
@@ -15,21 +14,20 @@ const dataFile = new URL('data/github.json', DIR);
 const SAMPLE = !existsSync(dataFile);
 const data = SAMPLE ? sampleData() : JSON.parse(await readFile(dataFile, 'utf8'));
 
-const fontFile = (w) => new URL(`../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-${w}-normal.woff2`, DIR);
+const fontFile = (w) => new URL(`../node_modules/@fontsource/manrope/files/manrope-latin-${w}-normal.woff2`, DIR);
 const FONTS = { 400: await readFile(fontFile(400)), 700: await readFile(fontFile(700)) };
 
 const THEMES = {
   light: { bg: '#FBF3EC', border: '#EAD3CC', text: '#1E0B0C', muted: '#7A5E5A', sq: ['#F1E2DD', '#F7C6BF', '#F08A80', '#E1141A', '#9A0B10'] },
   dark: { bg: '#140A0B', border: '#2E1A1C', text: '#FBF3EC', muted: '#A98F8B', sq: ['#24100F', '#5A0D12', '#9A1218', '#E1141A', '#FF5A5E'] },
 };
-const T = 12; // seconds per build/hold/clear loop
 const W = 1280, HALF = 630;
 
 // ---------- helpers ----------
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const unesc = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
 const r1 = (n) => Math.round(n * 10) / 10;
-const textW = (s, size) => s.length * size * 0.6; // JetBrains Mono advance is 0.6em
+const CHAR = 0.56; // widest average advance of Manrope in em, for wrapping
 
 function rng(seed) {
   let a = seed >>> 0;
@@ -60,8 +58,8 @@ function mix(a, b, t) {
 
 const fmtDate = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
-// Animation: every animated element shares one loop; its class sets the move, a delay class staggers it.
-// backwards fill hides it until its delay, so the build ripples; reduced motion shows the finished card.
+// Animation: each card builds once and then stays put; a class sets the move, a delay class staggers it.
+// Reduced motion shows the finished card.
 function anim() {
   const delays = new Map();
   return {
@@ -75,28 +73,28 @@ function anim() {
 }
 
 const KEYFRAMES = `
-.p,.f,.d,.x,.s{animation:${T}s cubic-bezier(.2,.8,.3,1.15) infinite backwards;transform-box:fill-box;transform-origin:center}
-.p{animation-name:p}.f{animation-name:f}.d{animation-name:d}.x{animation-name:x}.s{animation-name:s;transform-origin:left center}
-@keyframes p{0%{opacity:0;transform:scale(.2)}3%{opacity:1;transform:none}90%{opacity:1;transform:none}95%,100%{opacity:0;transform:scale(.2)}}
-@keyframes f{0%{opacity:0}4%{opacity:1}90%{opacity:1}95%,100%{opacity:0}}
-@keyframes d{0%{opacity:0;transform:translateY(-70px)}4%{opacity:1;transform:none}90%{opacity:1;transform:none}95%,100%{opacity:0;transform:translateY(12px)}}
-@keyframes x{0%{opacity:0;transform:scaleX(0)}4%{opacity:1;transform:none}90%{opacity:1;transform:none}95%,100%{opacity:0;transform:scaleX(0)}}
-@keyframes s{0%{transform:scaleX(0)}25%{transform:none}90%{transform:none;opacity:1}95%,100%{transform:none;opacity:0}}
+.p,.f,.d,.x,.n{animation:.5s cubic-bezier(.2,.8,.3,1.1) backwards;transform-box:fill-box;transform-origin:center}
+.p{animation-name:p}.f{animation-name:f}.d{animation-name:d}.x{animation-name:x}.n{animation-name:n;animation-duration:1.4s;animation-timing-function:cubic-bezier(.16,1,.3,1)}
+@keyframes p{0%{opacity:0;transform:scale(.2)}}
+@keyframes f{0%{opacity:0}}
+@keyframes d{0%{opacity:0;transform:translateY(-70px)}}
+@keyframes x{0%{opacity:0;transform:scaleX(0)}}
+@keyframes n{0%{opacity:0;transform:translate(var(--x),var(--y)) scale(.4)}40%{opacity:1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}`;
 
 async function svg({ w, h, title, body, css = '' }, t) {
   const chars = [...(body.match(/>[^<>]+</g) ?? [])].map((m) => unesc(m.slice(1, -1))).join('') + ' ';
   const face = async (weight) => {
     const sub = await subsetFont(FONTS[weight], chars, { targetFormat: 'woff2' });
-    return `@font-face{font-family:JBM;font-weight:${weight};src:url(data:font/woff2;base64,${sub.toString('base64')}) format('woff2')}`;
+    return `@font-face{font-family:Card;font-weight:${weight};src:url(data:font/woff2;base64,${sub.toString('base64')}) format('woff2')}`;
   };
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img"><title>${esc(title)}</title>` +
-    `<style>${await face(400)}${await face(700)}text{font-family:JBM,ui-monospace,monospace;fill:${t.text}}.m{fill:${t.muted}}.b{font-weight:700}${KEYFRAMES}${css}</style>` +
-    `<rect x=".5" y=".5" width="${w - 1}" height="${h - 1}" rx="14" fill="${t.bg}" stroke="${t.border}"/>${body}</svg>`;
+    `<style>${await face(400)}${await face(700)}text{font-family:Card,system-ui,sans-serif;fill:${t.text}}.m{fill:${t.muted}}.b{font-weight:700}${KEYFRAMES}${css}</style>` +
+    `<rect x=".5" y=".5" width="${w - 1}" height="${h - 1}" rx="14" fill="${t.bg}"/>${body}</svg>`;
 }
 
 function heading(t, label, x = 32, y = 46) {
-  return `<rect x="${x}" y="${y - 13}" width="14" height="14" rx="3" fill="${t.sq[3]}"/><text x="${x + 24}" y="${y}" font-size="18" class="m">${esc(label)}</text>`;
+  return `<rect x="${x}" y="${y - 13}" width="14" height="14" rx="3" fill="${t.sq[3]}"/><text x="${x + 24}" y="${y}" font-size="22" class="b">${esc(label)}</text>`;
 }
 
 const sampleTag = (t, w) => (SAMPLE ? `<rect x="${w - 150}" y="24" width="122" height="28" rx="14" fill="none" stroke="${t.border}"/><text x="${w - 89}" y="43" font-size="13" text-anchor="middle" class="m">Sample data</text>` : '');
@@ -217,23 +215,25 @@ async function header(t, mode, photo) {
   const on = new Set();
   [...name].forEach((ch, k) => FONT5x7[ch].split(' ').forEach((row, ry) => [...row].forEach((bit, rx) => bit === '1' && on.add(`${c0 + k * 6 + rx},${r0 + ry}`))));
   const rand = rng(name.length * 977 + name.charCodeAt(0));
+  const scatter = rng(41); // the name flies together from scattered squares
   let lit = '', clip = '';
   for (let x = 0; x < cols; x++) for (let y = 0; y < rows; y++) {
     const r = rand();
-    const lvl = r < 0.62 ? 0 : r < 0.88 ? 1 : 2; // kept faint so the name stands out
+    const lvl = r < 0.75 ? 0 : 1; // kept faint so the name stands out
     const [px, py, s] = [r1(gx + x * cs), r1(gy + y * cs), r1(cs - 4)];
     body += `<rect x="${px}" y="${py}" width="${s}" height="${s}" rx="3" fill="${t.sq[lvl]}"/>`;
     if (on.has(`${x},${y}`)) {
-      lit += `<rect class="${A.a('p', 0.8 + (x - c0) * 0.06 + y * 0.01)}" x="${px}" y="${py}" width="${s}" height="${s}" rx="3" fill="${t.sq[4]}"/>`;
+      const far = () => Math.round((scatter() - 0.5) * 520);
+      lit += `<rect class="${A.a('n', 0.3 + scatter() * 0.6)}" style="--x:${far()}px;--y:${far()}px" x="${px}" y="${py}" width="${s}" height="${s}" rx="3" fill="${t.sq[4]}"/>`;
       clip += `<rect x="${px}" y="${py}" width="${s}" height="${s}" rx="3"/>`;
     }
   }
   const gw = cols * cs;
   body += lit + `<defs><clipPath id="nm">${clip}</clipPath><linearGradient id="sw"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>` +
     `<g clip-path="url(#nm)"><rect class="sweep" x="${gx - 260}" y="${gy}" width="240" height="${rows * cs}" fill="url(#sw)"/></g>`;
-  const css = `.sweep{animation:sweep ${T}s ease-in-out infinite}@keyframes sweep{0%,26%{transform:translateX(0)}46%,100%{transform:translateX(${Math.round(gw + 280)}px)}}`;
+  const css = `.sweep{animation:sweep 2.4s ease-in-out 2.4s both}@keyframes sweep{0%{transform:translateX(0)}100%{transform:translateX(${Math.round(gw + 280)}px)}}`;
   // role and location
-  const roleLines = wrap(config.role, Math.floor(780 / (21 * 0.6)));
+  const roleLines = wrap(config.role, Math.floor(780 / (21 * CHAR)));
   roleLines.forEach((l, i) => (body += `<text class="${A.a('f', 1.6 + i * 0.2)}" x="${gx}" y="${300 + i * 30}" font-size="21">${esc(l)}</text>`));
   const ly = 300 + roleLines.length * 30 + 14;
   body += `<g class="${A.a('f', 2.2)}"><rect x="${gx}" y="${ly - 13}" width="14" height="14" rx="3" fill="${t.sq[3]}"/><text x="${gx + 24}" y="${ly}" font-size="18" class="m">${esc(config.location)}  ·  github.com/${esc(config.username)}</text></g>`;
@@ -242,29 +242,23 @@ async function header(t, mode, photo) {
 
 async function about(t) {
   const A = anim();
-  const n = config.about.length, step = 56, y0 = 104;
-  let body = heading(t, 'about') + `<text x="${W - 32}" y="46" font-size="16" text-anchor="end" class="m">$ git log --graph</text>`;
-  const len = (n - 1) * step;
-  body += `<line x1="56" y1="${y0 - 6}" x2="56" y2="${y0 - 6 + len}" stroke="${t.sq[2]}" stroke-width="3" class="branch" stroke-dasharray="${len}"/>`;
+  const step = 46, y0 = 98;
+  let body = heading(t, 'About');
   config.about.forEach((c, i) => {
-    const y = y0 + i * step, d = 0.3 + i * 0.45;
-    const hash = createHash('sha1').update(c.message + c.date).digest('hex').slice(0, 7);
-    body += `<rect class="${A.a('p', d)}" x="49" y="${y - 13}" width="14" height="14" rx="3" fill="${t.sq[i === 0 ? 4 : 3]}"/>` +
-      `<text class="${A.a('f', d + 0.1)}" x="84" y="${y}" font-size="18"><tspan class="b" fill="${t.sq[3]}">${hash}</tspan>` +
-      (i === 0 ? `<tspan class="b" fill="${t.sq[4]}"> (HEAD -&gt; main)</tspan>` : '') + `<tspan> ${esc(c.message)}</tspan></text>` +
-      `<text class="${A.a('f', d + 0.2)} m" x="${W - 32}" y="${y}" font-size="16" text-anchor="end">${esc(c.date)}</text>`;
+    const y = y0 + i * step;
+    body += `<text class="${A.a('f', 0.2 + i * 0.15)} m" x="32" y="${y}" font-size="19">${esc(c.date)}</text>` +
+      `<text class="${A.a('f', 0.25 + i * 0.15)}" x="170" y="${y}" font-size="19">${esc(c.message)}</text>`;
   });
-  const css = `.branch{animation:draw ${T}s ease-out infinite}@keyframes draw{0%{stroke-dashoffset:${len}}22%{stroke-dashoffset:0}90%{stroke-dashoffset:0;opacity:1}95%,100%{stroke-dashoffset:0;opacity:0}}`;
-  return svg({ w: W, h: y0 + len + 44, title: 'About: ' + config.about.map((c) => c.message).join('; '), body, css: A.css() + css }, t);
+  return svg({ w: W, h: y0 + (config.about.length - 1) * step + 38, title: 'About: ' + config.about.map((c) => c.message).join('; '), body, css: A.css() }, t);
 }
 
 async function stack(t) {
   const A = anim();
   const per = 8, gap = 16, tile = (W - 64 - gap * (per - 1)) / per, y0 = 72;
-  let body = heading(t, 'stack');
+  let body = heading(t, 'Stack');
   config.stack.forEach((s, i) => {
     const x = 32 + (i % per) * (tile + gap), y = y0 + Math.floor(i / per) * (tile + gap);
-    body += `<g class="${A.a('x', 0.2 + i * 0.12)}"><rect x="${x}" y="${y}" width="${tile}" height="${tile}" rx="12" fill="${t.sq[0]}" stroke="${t.border}"/>` +
+    body += `<g class="${A.a('x', 0.2 + i * 0.12)}"><rect x="${x}" y="${y}" width="${tile}" height="${tile}" rx="12" fill="${t.sq[0]}"/>` +
       icon(s.icon, x + tile / 2 - 22, y + 26, 44, t.text) +
       `<text x="${x + tile / 2}" y="${y + tile - 22}" font-size="15" text-anchor="middle">${esc(s.name)}</text></g>`;
   });
@@ -274,9 +268,9 @@ async function stack(t) {
 
 async function stats(t) {
   const A = anim();
-  const items = [['commits (1y)', data.stats.commits], ['PRs', data.stats.prs], ['issues', data.stats.issues], ['stars', data.stats.stars], ['repos', data.stats.repos]];
+  const items = [['commits, 1 year', data.stats.commits], ['PRs', data.stats.prs], ['issues', data.stats.issues], ['stars', data.stats.stars], ['repos', data.stats.repos]];
   const max = Math.max(...items.map(([, v]) => v), 1);
-  let body = heading(t, 'stats') + sampleTag(t, HALF);
+  let body = heading(t, 'Stats') + sampleTag(t, HALF);
   const base = 300, bh = 14, bw = 60;
   items.forEach(([label, v], i) => {
     const cx = 66 + i * 124;
@@ -303,7 +297,7 @@ async function languages(t) {
   const pct = raw.map(Math.floor);
   raw.map((v, i) => [v - pct[i], i]).sort((a, b) => b[0] - a[0]).slice(0, 100 - pct.reduce((a, b) => a + b, 0)).forEach(([, i]) => pct[i]++);
   const colours = [t.sq[4], t.sq[3], t.sq[2], t.sq[1], t.muted, t.border];
-  let body = heading(t, 'languages') + sampleTag(t, HALF);
+  let body = heading(t, 'Languages') + sampleTag(t, HALF);
   let k = 0;
   pct.forEach((p, li) => {
     for (let j = 0; j < p; j++, k++) {
@@ -327,13 +321,13 @@ async function streak(t) {
   const level = (c) => (c === 0 ? 0 : c <= q(0.25) ? 1 : c <= q(0.5) ? 2 : c <= q(0.75) ? 3 : 4);
   const s = streaks(cal);
   const pos = (i) => { const k = i + first; return [40 + Math.floor(k / 7) * 18, 76 + (k % 7) * 18]; };
-  let body = heading(t, 'contributions') + sampleTag(t, W);
+  let body = heading(t, 'Contributions') + sampleTag(t, W);
   let lastMonth = -1;
   cal.forEach((d, i) => {
     const [x, y] = pos(i);
     const m = new Date(d.date + 'T00:00:00Z').getUTCMonth();
     if (y === 76 && m !== lastMonth && x < 960) {
-      body += `<text x="${x}" y="68" font-size="12" class="m">${new Date(d.date + 'T00:00:00Z').toLocaleString('en-GB', { month: 'short', timeZone: 'UTC' })}</text>`;
+      body += `<text x="${x}" y="68" font-size="14" class="m">${new Date(d.date + 'T00:00:00Z').toLocaleString('en-GB', { month: 'short', timeZone: 'UTC' })}</text>`;
       lastMonth = m;
     }
     body += `<rect class="${A.a('f', 0.1 + (x - 40) / 18 * 0.02)}" x="${x}" y="${y}" width="15" height="15" rx="3" fill="${t.sq[level(d.count)]}"/>`;
@@ -347,16 +341,16 @@ async function streak(t) {
   }
   const days = (n) => `${n} day${n === 1 ? '' : 's'}`;
   const range = (r) => (r.len ? `${fmtDate(cal[r.start].date)} – ${fmtDate(cal[r.end].date)}` : 'no active streak');
-  const blocks = [['total contributions', s.total.toLocaleString('en-GB'), `${fmtDate(cal[0].date)} – now`], ['current streak', days(s.current.len), range(s.current)], ['longest streak', days(s.best.len), range(s.best)]];
+  const blocks = [['total contributions', s.total.toLocaleString('en-GB'), `since ${fmtDate(cal[0].date)}`], ['current streak', days(s.current.len), range(s.current)], ['longest streak', days(s.best.len), range(s.best)]];
   blocks.forEach(([label, value, sub], i) => {
-    const y = 92 + i * 64;
-    body += `<g class="${A.a('f', 0.8 + i * 0.3)}"><text x="1010" y="${y - 22}" font-size="13" class="m">${label}</text><text x="1010" y="${y + 4}" font-size="24" class="b"${i === 2 ? ` fill="${t.sq[4]}"` : ''}>${esc(value)}</text><text x="1010" y="${y + 22}" font-size="12" class="m">${esc(sub)}</text></g>`;
+    const y = 64 + i * 78;
+    body += `<g class="${A.a('f', 0.8 + i * 0.3)}"><text x="1010" y="${y - 24}" font-size="16" class="m">${label}</text><text x="1010" y="${y + 4}" font-size="26" class="b"${i === 2 ? ` fill="${t.sq[4]}"` : ''}>${esc(value)}</text><text x="1010" y="${y + 26}" font-size="15" class="m">${esc(sub)}</text></g>`;
   });
   return svg({ w: W, h: 262, title: `Contributions: ${s.total} in the last year, longest streak ${s.best.len} days, current streak ${s.current.len} days`, body, css: A.css() }, t);
 }
 
 async function projectsHeading(t) {
-  const body = heading(t, 'projects', 32, 50) + `<text x="${W - 32}" y="50" font-size="16" text-anchor="end" class="m">click a card to open the repo</text>`;
+  const body = heading(t, 'Projects', 32, 50);
   return svg({ w: W, h: 80, title: 'Projects', body }, t);
 }
 
@@ -366,32 +360,15 @@ async function project(t, p) {
   const A = anim();
   let body = `<g class="${A.a('p', 0.2)}">` + [0, 1, 2, 3].map((k) => `<rect x="${32 + (k % 2) * 11}" y="${30 + Math.floor(k / 2) * 11}" width="9" height="9" rx="2" fill="${t.sq[k === 3 ? 4 : 3]}"/>`).join('') + '</g>' +
     `<text class="${A.a('f', 0.35)} b" x="66" y="48" font-size="21">${esc(p.name)}</text>`;
-  wrap(p.description, Math.floor((HALF - 64) / (16 * 0.6))).slice(0, 3).forEach((l, i) => (body += `<text class="${A.a('f', 0.6 + i * 0.15)} m" x="32" y="${92 + i * 25}" font-size="16">${esc(l)}</text>`));
-  body += `<g class="${A.a('f', 1.1)}"><circle cx="38" cy="${174}" r="6" fill="${LANG_COLOURS[p.language] ?? t.sq[3]}"/><text x="52" y="179" font-size="14">${esc(p.language)}</text></g>`;
-  let x = 52 + textW(p.language, 14) + 22;
-  p.tags.forEach((tag, i) => {
-    const w = textW(tag, 13) + 22;
-    body += `<g class="${A.a('p', 1.3 + i * 0.15)}"><rect x="${x}" y="160" width="${w}" height="26" rx="13" fill="${t.sq[0]}" stroke="${t.border}"/><text x="${x + w / 2}" y="178" font-size="13" text-anchor="middle">${esc(tag)}</text></g>`;
-    x += w + 8;
-  });
-  return svg({ w: HALF, h: 210, title: `${p.name}: ${p.description}`, body, css: A.css() }, t);
+  wrap(p.description, Math.floor((HALF - 64) / (17 * CHAR))).slice(0, 3).forEach((l, i) => (body += `<text class="${A.a('f', 0.6 + i * 0.15)} m" x="32" y="${84 + i * 26}" font-size="17">${esc(l)}</text>`));
+  body += `<g class="${A.a('f', 1.1)}"><circle cx="38" cy="156" r="6" fill="${LANG_COLOURS[p.language] ?? t.sq[3]}"/><text x="52" y="161" font-size="15">${esc(p.language)}</text></g>`;
+  return svg({ w: HALF, h: 186, title: `${p.name}: ${p.description}`, body, css: A.css() }, t);
 }
 
 async function linkButton(t, l) {
   const A = anim();
   const body = `<g class="${A.a('p', 0.3)}">${anyIcon(l, 30, 30, 36, t.sq[4])}</g><text class="${A.a('f', 0.5)} b" x="84" y="56" font-size="22">${esc(l.label)}</text>`;
   return svg({ w: 300, h: 96, title: l.label, body, css: A.css() }, t);
-}
-
-async function footer(t) {
-  const A = anim();
-  let body = `<text class="${A.a('f', 0.2)}" x="32" y="48" font-size="18"><tspan fill="${t.sq[3]}" class="b">$</tspan> git push origin main</text>` +
-    `<text class="${A.a('f', 0.6)} m" x="32" y="84" font-size="16">Writing objects:</text>`;
-  const n = 40;
-  for (let i = 0; i < n; i++) body += `<rect class="${A.a('p', 0.8 + i * 0.05)}" x="${210 + i * 20}" y="70" width="16" height="16" rx="3" fill="${t.sq[i === n - 1 ? 4 : 3]}"/>`;
-  body += `<text class="${A.a('f', 2.9)} m" x="${210 + n * 20 + 12}" y="84" font-size="16">100%</text>` +
-    `<text class="${A.a('f', 3.3)} b" x="32" y="124" font-size="18" fill="${t.sq[4]}">Everything up-to-date</text>`;
-  return svg({ w: W, h: 160, title: 'git push origin main: Everything up-to-date', body, css: A.css() }, t);
 }
 
 // ---------- write ----------
@@ -404,7 +381,6 @@ const jobs = [
   ['streak', streak], ['projects', projectsHeading],
   ...config.projects.map((p) => [`project-${slug(p.name)}`, (t) => project(t, p)]),
   ...config.links.map((l) => [`link-${slug(l.label)}`, (t) => linkButton(t, l)]),
-  ['footer', footer],
 ];
 for (const [name, fn] of jobs) for (const mode of ['light', 'dark']) {
   const out = await fn(THEMES[mode], mode);
@@ -428,7 +404,6 @@ const page = (mode) => [
   pic('projects', 'Projects', '100%', mode),
   `<p>${config.projects.map((p) => link(p.url, pic(`project-${slug(p.name)}`, `${p.name}: ${p.description}`, '49%', mode))).join(' ')}</p>`,
   `<p>${config.links.map((l) => link(l.url, pic(`link-${slug(l.label)}`, l.label, '23%', mode))).join(' ')}</p>`,
-  pic('footer', 'git push origin main: Everything up-to-date', '100%', mode),
 ].join('\n\n');
 
 await writeFile(new URL('README.md', ROOT), page() + '\n');
